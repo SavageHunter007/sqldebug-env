@@ -1,5 +1,13 @@
-# SQLDebug-Env
+---
+title: SQLDebugEnv
+emoji: 🗄️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+pinned: false
+---
 
+# SQLDebug-Env
 **A SQL Pipeline Debugging Environment for OpenEnv**
 
 An AI agent environment where agents diagnose and repair broken SQL queries against real SQLite databases. Tasks escalate from syntax fixes to debugging multi-stage ETL pipelines with cascading failures -- a genuine data engineering challenge that every team faces weekly.
