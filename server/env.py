@@ -788,16 +788,16 @@ class SQLDebugEnv:
 
     def grade(self) -> float:
         """
-        Deterministic grader: returns score 0.0 – 1.0.
+        Deterministic grader: returns score 0.01 – 0.99.
 
         FIX 1: Removed inverted partial bonus. Score is now:
-          - Base: stages_fixed / total_stages (0.0 – 1.0)
+          - Base: stages_fixed / total_stages (0.01 – 0.99)
           - Efficiency: penalizes extra steps only if something was fixed
           - Hint penalty: -0.05 if hint was used
-          - 0 fixes = 0.0 score (no free points)
+          - 0 fixes = 0.01 score (no free points)
         """
         if not self._task:
-            return 0.0
+            return 0.01
 
         total_stages = self._task["num_stages"]
 
@@ -814,8 +814,8 @@ class SQLDebugEnv:
         if self._hint_used:
             base_score = max(0.0, base_score - 0.05)
 
-        # Clamp to valid range
-        return max(0.0, min(1.0, round(base_score, 4)))
+        # Clamp to valid strictly (0, 1) range
+        return max(0.01, min(0.99, round(base_score, 4)))
 
 
 # Module-level singleton

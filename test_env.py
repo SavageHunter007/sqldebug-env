@@ -62,7 +62,7 @@ def test_task(env: SQLDebugEnv, task_name: str, seed: int = 42):
     # Grade
     score = env.grade()
     print(f"\n  GRADE: {score:.4f}")
-    assert 0.0 <= score <= 1.0, f"Score out of range: {score}"
+    assert 0.0 < score < 1.0, f"Score out of range: {score}"
     assert score > 0.3, f"Perfect play should score > 0.3, got {score}"
 
     return score
@@ -85,8 +85,8 @@ def test_wrong_fix(env: SQLDebugEnv):
 
     score = env.grade()
     print(f"  Grade with wrong fix: {score:.4f}")
-    # FIX 1: With fixed grader, 0 stages fixed = 0.0 score
-    assert score == 0.0, f"Wrong fix should score 0.0, got {score}"
+    # FIX 1: With fixed grader, 0 stages fixed = 0.01 score
+    assert score == 0.01, f"Wrong fix should score 0.01, got {score}"
 
 
 def test_repetition_penalty(env: SQLDebugEnv):
@@ -109,7 +109,7 @@ def test_repetition_penalty(env: SQLDebugEnv):
     assert done, "Should terminate after repeated bad fixes on same stage"
     score = env.grade()
     print(f"  Grade: {score:.4f}")
-    assert score == 0.0, f"Repeated broken fixes should score 0.0, got {score}"
+    assert score == 0.01, f"Repeated broken fixes should score 0.01, got {score}"
 
 
 def test_random_spammer_gets_zero(env: SQLDebugEnv):
@@ -135,7 +135,7 @@ def test_random_spammer_gets_zero(env: SQLDebugEnv):
 
         score = env.grade()
         print(f"  {task} random spam grade: {score:.4f}")
-        assert score == 0.0, f"Random spammer should get 0.0 for {task}, got {score}"
+        assert score == 0.01, f"Random spammer should get 0.01 for {task}, got {score}"
 
 
 def test_per_stage_bad_fix_tracking(env: SQLDebugEnv):
