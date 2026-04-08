@@ -1,0 +1,26 @@
+name: sqldebug_env
+version: 1.0.0
+description: "SQL Pipeline Debugging environment where an AI agent diagnoses and repairs broken SQL queries against real SQLite databases. Tasks range from fixing syntax errors to debugging multi-stage ETL pipelines with cascading failures."
+author: Rohan
+type: api
+license: mit
+tasks:
+  - name: syntax_repair
+    difficulty: easy
+    max_steps: 8
+    score_range: [0.0, 1.0]
+  - name: logic_repair
+    difficulty: medium
+    max_steps: 12
+    score_range: [0.0, 1.0]
+  - name: pipeline_repair
+    difficulty: hard
+    max_steps: 20
+    score_range: [0.0, 1.0]
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+validation:
+  docker: true
+  baseline: true
